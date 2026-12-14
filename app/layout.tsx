@@ -19,11 +19,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
+    <html lang="pt-BR" suppressHydrationWarning>
+  <head>
+    <script
+      dangerouslySetInnerHTML={{
+        __html: `try { document.documentElement.dataset.theme = localStorage.getItem("tema") || "light" } catch (e) {}`,
+      }}
+    />
+  </head>
+  <body>{children}</body>
+</html>
   );
 }
